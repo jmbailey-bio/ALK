@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Verified AI Target-Triage of Anaplastic Lymphoma Kinase (ALK): Exon-20 CRISPR Guide Blindspots, Multi-Cohort Human Transcriptomics, Strictly NSCLC-Stratified FAERS Pharmacovigilance, and 3D Compound-Mutant Degrader Blueprints"
+message: "If you use this study, code, or datasets, please cite this work."
+type: software
+authors:
+  - family-names: Bailey
+    given-names: Jacob M.
+    orcid: "https://orcid.org/0009-0000-6433-5772"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/jmbailey-bio/ALK"
+license: MIT
+date-released: "2026-12-06"
+keywords:
+  - ALK
+  - EML4-ALK
+  - NPM1-ALK
+  - neuroblastoma
+  - G1202R
+  - L1196M
+  - lorlatinib
+  - NVL-655
+  - TRI-611
+  - OpenFDA FAERS
+  - Broad DepMap
+  - PROTAC
