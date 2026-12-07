@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Author:** Jacob M. Bailey (`Independent Researcher`; ORCID: [0009-0000-6433-5772](https://orcid.org/0009-0000-6433-5772))  
+**Author:** Jacob M. Bailey (`Independent Researcher`; ORCID: [0009-0000-6433-5772](https://orcid.org/0009-0000-6433-5772)) | **Zenodo DOI:** [10.5281/zenodo.24916712](https://doi.org/10.5281/zenodo.24916712)  
 **Preprint:** [ALK_Translational_Pharmacology_Preprint.pdf](ALK_Translational_Pharmacology_Preprint.pdf) | [ALK_Translational_Pharmacology_Preprint.md](ALK_Translational_Pharmacology_Preprint.md)
 
 ## Executive Summary

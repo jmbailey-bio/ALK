@@ -4,7 +4,7 @@
 **Date:** December 6, 2026  
 **Target:** `ALK` (`ENSG00000171094`, UniProt `Q9UM73`; Anaplastic Lymphoma Kinase)  
 **Indications Audited:** `EML4–ALK` Non-Small Cell Lung Cancer (NSCLC), `NPM1–ALK` Anaplastic Large Cell Lymphoma (ALCL), and `ALK`-Mutant/Amplified Neuroblastoma  
-**Code & Data Repository:** [https://github.com/jmbailey-bio/ALK](https://github.com/jmbailey-bio/ALK)
+**Preprint DOI:** [10.5281/zenodo.24916712](https://doi.org/10.5281/zenodo.24916712) | **Code & Data Repository:** [https://github.com/jmbailey-bio/ALK](https://github.com/jmbailey-bio/ALK)
 
 ---
 

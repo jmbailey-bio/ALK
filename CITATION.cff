@@ -8,6 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0000-6433-5772"
     affiliation: "Independent Researcher"
 repository-code: "https://github.com/jmbailey-bio/ALK"
+doi: "10.5281/zenodo.24916712"
+version: "1.0.0"
 license: MIT
 date-released: "2026-12-06"
 keywords:
