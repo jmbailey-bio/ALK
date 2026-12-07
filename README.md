@@ -1,9 +1,9 @@
-# Verified AI Target-Triage of Anaplastic Lymphoma Kinase (`ALK`, `ENSG00000171094`)
+# Exon-20 CRISPR Blindspots, Multi-Cohort Transcriptomics, NSCLC-Stratified FAERS Pharmacovigilance, and 3D Degrader Blueprints for `ALK` (`ENSG00000171094`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Author:** Jacob M. Bailey (`Independent Researcher`; ORCID: [0009-0000-6433-5772](https://orcid.org/0009-0000-6433-5772))  
-**Preprint:** [ALK_Verified_AI_Target_Triage_Preprint.pdf](ALK_Verified_AI_Target_Triage_Preprint.pdf) | [ALK_Verified_AI_Target_Triage_Preprint.md](ALK_Verified_AI_Target_Triage_Preprint.md)
+**Preprint:** [ALK_Translational_Pharmacology_Preprint.pdf](ALK_Translational_Pharmacology_Preprint.pdf) | [ALK_Translational_Pharmacology_Preprint.md](ALK_Translational_Pharmacology_Preprint.md)
 
 ## Executive Summary
 
@@ -15,7 +15,7 @@ A primary-source-verified multi-modal translational oncology audit of `ALK` (`EN
 2. **Four-Cohort Human `ALK+` Bulk RNA-Seq & Tracked `CellGemma` Audit (`geo_alk_audit.py`, `cellgemma_alk_predictions.json`):**
    - Across `N = 66` analyzed unique `ALK+` profiles (`GSE329452` 3 h `TRI-611` glue, `GSE296572` in vivo 2–6 wk `H3122` alectinib, `GSE273349` in vivo `2–2.5 d` `NB-1643`/`COG-N-453` lorlatinib/crizotinib, `GSE212071` 24 h `JB6` ALCL crizotinib), conserved MAPK/ETS (`DUSP6`, `SPRY4`, `ETV5`) and tumor-intrinsic SREBP lipogenesis (`LDLR`, `FASN`) suppression plus adaptive in vivo `BCL2L1` (`+0.96` to `+1.37`) induction and `ERRFI1` (`−1.69` to `−2.62`) downregulation contrast with `33.3%–69.2%` directional concordance across five tracked `CellGemma` runs (which match `alectinib` lipogenesis/glycolysis and `NB-1643` `MT-*`/`RPL*` subsets yet omit canonical MAPK/ETS collapse and invert `+MYC` in NSCLC/ALCL, `+FASN` brigatinib, `+DDIT4`/`+VIM` alectinib, and `+HK2` CRISPR).
 3. **Global (`N = 21,054,159`) & Strictly `NSCLC_Only` (`N = 128,595`; `0` SCLC/lung neoplasm leakage live-verified) OpenFDA FAERS, Order-Invariant Deduplication, Disjoint Fisher+BH-FDR DDIs & 2026 Labels (`faers_alk_analysis.py`):**
-   - Audits the five mature legacy ALK TKIs plus `osimertinib` comparator (contextualizing late-2026 approvals `ensartinib` Dec 2024 [`n = 45`] and `neladalkib`/`NVL-655` Nov 2026 [`n = 0`]) with live-verified zero-leakage SCLC/lung-neoplasm exclusion guards, FDA-strict strong CYP3A4 inducers (excluding moderate inducers `phenobarbital`/`primidone`), order-invariant heuristic Union-Find clustering + inline unit tests, BH-FDR `q`-values across all 36 testable `NSCLC_Only` DDIs (`ALK + bradycardic OR 5.53, q = 5.26e-09`; `lorlatinib + lipid myalgia/CPK OR 4.38, q = 6.48e-04`; `crizotinib + ICI DILI OR 1.97, q = 3.65e-02`), exact `log10_p`, and verbatim 2026 FDA labels (`Lorbrena`, `Alecensa` incl. §5.7 `57%`/`7%` hypertriglyceridemia, `Alunbrig` incl. §5.1 `2-day` median ILD onset, `Zykadia`, `Xalkori`, `Tagrisso`).
+   - Audits the five mature legacy ALK TKIs plus `osimertinib` comparator (contextualizing late-2026 approvals `ensartinib` Dec 2024 [`n = 45`] and `neladalkib`/`NVL-655` Nov 2026 [`n = 0`]) with live-verified zero-leakage SCLC/lung-neoplasm exclusion guards, FDA-strict strong CYP3A4 inducers (excluding moderate inducers `phenobarbital`/`primidone`/`rifabutin`), order-invariant heuristic Union-Find clustering + inline unit tests, BH-FDR `q`-values across all 36 testable `NSCLC_Only` DDIs (`ALK + bradycardic OR 5.53, q = 5.26e-09`; `lorlatinib + lipid myalgia/CPK OR 4.38, q = 6.48e-04`; `crizotinib + ICI DILI OR 1.97, q = 3.65e-02`), exact `log10_p`, and verbatim 2026 FDA labels (`Lorbrena`, `Alecensa` incl. §5.7 `57%`/`7%` hypertriglyceridemia, `Alunbrig` incl. §5.1 `2-day` median ILD onset, `Zykadia`, `Xalkori`, `Tagrisso`).
 4. **11-Structure 3D Compound-Mutant Clearance & 100% Standalone Bond-Order-Strict RDKit PROTAC Blueprint (`pdb_alk_structure_sasa.py`, `validate_alk_protacs_rdkit.py`):**
    - Only `NVL-655` (`9GBE`, `1.58 Å`) clears co-crystallized `Arg1202` (`3.53 Å`) and `Met1196` (`3.74 Å`) plus `5AA8`-superposed `Phe1198` (`3.51 Å`), while `TRI-611` (`9XZG`, `2.70 Å` Cryo-EM, `CRBN + ALK` coordinates with DDB1 absent) binds the distal C-lobe `Arg1382–Pro1390` hairpin (`29.46–33.96 Å` from superposed mutants).
    - Six chemically stable (`0` hemiaminal ethers), bond-order- and regioisomer-strict PROTAC starting topologies verified in a 100% standalone script with four automated negative-control assertions, led by compact `BasN = 0` `ALK-PROTAC-1` (`NVL-CRBN`, `786.9 Da`) and CRBN-loss-orthogonal non-IMiD `ALK-PROTAC-2` (`NVL-VHL`, `889.1 Da`, `TPSA 195.4 Å²`, `HBD = 4`, `BasN = 0`).
@@ -39,8 +39,8 @@ python3 build_pdf.py
 
 | File | Description |
 |---|---|
-| `ALK_Verified_AI_Target_Triage_Preprint.pdf` | Typeset 300-DPI preprint manuscript |
-| `ALK_Verified_AI_Target_Triage_Preprint.md` | Markdown source manuscript (33 bijective live-verified PMIDs) |
+| `ALK_Translational_Pharmacology_Preprint.pdf` | Typeset 300-DPI preprint manuscript |
+| `ALK_Translational_Pharmacology_Preprint.md` | Markdown source manuscript (33 bijective live-verified PMIDs) |
 | `depmap_alk_analysis.py` / `depmap_alk_codependencies.csv` | Open Targets `26.09` / DepMap 24Q4 `13/13` exon-20 guide audit & within-lineage co-dependencies |
 | `geo_alk_audit.py` / `cellgemma_alk_predictions.json` / `geo_alk_audit_results.csv` | 4-cohort human `ALK+` RNA-seq (`N = 66`) & fresh-checkout reproducible `CellGemma` audit |
 | `faers_alk_analysis.py` / `faers_alk_results.csv` | Global & strict `NSCLC_Only` FAERS, order-invariant Union-Find, disjoint Fisher+BH-FDR DDIs & 2026 labels |

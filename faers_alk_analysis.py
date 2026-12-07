@@ -218,10 +218,9 @@ AE_CLUSTERS = {
 }
 
 # Co-medication query definitions for strictly disjoint Fisher DDIs
-# Strictly FDA-classified STRONG CYP3A4 inducers (phenobarbital & primidone excluded: FDA classifies both as moderate CYP3A inducers)
+# Strictly FDA-classified STRONG CYP3A4 inducers (phenobarbital, primidone, and rifabutin excluded: FDA classifies all three as moderate CYP3A inducers)
 STRONG_CYP3A_INDUCER_Q = (
     'patient.drug.openfda.generic_name:"rifampin" OR '
-    'patient.drug.openfda.generic_name:"rifabutin" OR '
     'patient.drug.openfda.generic_name:"phenytoin" OR '
     'patient.drug.openfda.generic_name:"carbamazepine" OR '
     'patient.drug.openfda.generic_name:"enzalutamide" OR '
@@ -657,10 +656,11 @@ def run_disjoint_ddi(cohort_label: str, label: str, comp_label: str, q_exp: str,
 
 
 def parse_yyyymmdd(s):
-    if not s or len(str(s)) < 8:
+    s_clean = str(s or "").strip()
+    if len(s_clean) < 8:
         return None
     try:
-        return datetime.strptime(str(s)[:8], "%Y%m%d")
+        return datetime.strptime(s_clean[:8], "%Y%m%d")
     except Exception:
         return None
 
@@ -794,6 +794,9 @@ def merge_same_version_records(cur: dict, cand: dict) -> dict:
     merged_start = min(starts) if starts else ""
     receipts = [r for r in (cur["receipt_ym"], cand["receipt_ym"]) if r]
     merged_receipt = max(receipts) if receipts else ""
+    # Keep (age, age_unit) paired atomically so equal-version records never mix age from one record with age_unit from another
+    age_pairs = sorted({(r["age_unit"], r["age"]) for r in (cur, cand) if r["age"]})
+    merged_age_unit, merged_age = age_pairs[0] if age_pairs else ("", "")
     return {
         "ver": cur["ver"],
         "death": cur["death"] or cand["death"],
@@ -807,8 +810,8 @@ def merge_same_version_records(cur: dict, cand: dict) -> dict:
         "is_nsclc_entry": cur["is_nsclc_entry"] or cand["is_nsclc_entry"],
         "country": _prefer_nonempty_min(cur["country"], cand["country"], "UNSPECIFIED"),
         "sex": _prefer_nonempty_min(cur["sex"], cand["sex"], ""),
-        "age": _prefer_nonempty_min(cur["age"], cand["age"], ""),
-        "age_unit": _prefer_nonempty_min(cur["age_unit"], cand["age_unit"], ""),
+        "age": merged_age,
+        "age_unit": merged_age_unit,
         "duplicatenums": sorted(set(cur["duplicatenums"]) | set(cand["duplicatenums"])),
         "companynumb": _prefer_nonempty_min(cur["companynumb"], cand["companynumb"], ""),
         "linkage_ids": sorted(set(cur["linkage_ids"]) | set(cand["linkage_ids"])),

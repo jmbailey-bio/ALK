@@ -1,4 +1,4 @@
-"""Compile ALK_Verified_AI_Target_Triage_Preprint.md into a typeset 300-DPI preprint PDF."""
+"""Compile ALK_Translational_Pharmacology_Preprint.md into a typeset 300-DPI preprint PDF."""
 
 import base64
 import re
@@ -10,8 +10,8 @@ from pathlib import Path
 import markdown
 
 BASE_DIR = Path(__file__).resolve().parent
-MD_PATH = BASE_DIR / "ALK_Verified_AI_Target_Triage_Preprint.md"
-PDF_PATH = BASE_DIR / "ALK_Verified_AI_Target_Triage_Preprint.pdf"
+MD_PATH = BASE_DIR / "ALK_Translational_Pharmacology_Preprint.md"
+PDF_PATH = BASE_DIR / "ALK_Translational_Pharmacology_Preprint.pdf"
 TMP_HTML = BASE_DIR / ".cache" / "manuscript_build.html"
 TMP_HTML.parent.mkdir(parents=True, exist_ok=True)
 
