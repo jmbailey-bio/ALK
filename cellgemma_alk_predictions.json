@@ -1,0 +1,62 @@
+{
+  "target": {
+    "symbol": "ALK",
+    "ensembl_id": "ENSG00000171094",
+    "uniprot_id": "Q9UM73",
+    "approved_name": "ALK receptor tyrosine kinase",
+    "opentargets_release": "26.09",
+    "genetic_constraint": {
+      "lof_oe": 0.4536,
+      "lof_obs": 74,
+      "lof_exp": 163.14,
+      "mis_oe": 0.9799,
+      "syn_oe": 1.1385
+    },
+    "tractability": {
+      "SM_approved_drug": true,
+      "SM_high_quality_pocket": true,
+      "PR_literature": true,
+      "PR_database_ubiquitination": true,
+      "PR_phase1_clinical": false
+    },
+    "associated_diseases_direct_26_09": [
+      {"id": "MONDO_0005072", "name": "neuroblastoma", "score": 0.8375},
+      {"id": "MONDO_0005233", "name": "non-small cell lung carcinoma", "score": 0.7571},
+      {"id": "MONDO_0020325", "name": "anaplastic large cell lymphoma", "score": 0.5146}
+    ]
+  },
+  "cellgemma_model": "pratikgx/cellgemma-e4b-MLX-8bit",
+  "source_genes": "ALK,EML4,SHC1,PTPN11,GRB2,STAT3,MYC,CCND1,DUSP6,ETV5,SPRY2,MKI67,TOP2A,EGFR,MET,ERBB3,AXL,IGF1R,BCL2L1,MCL1,VIM,CDH1,CD274,TXNIP",
+  "cellgemma_runs": [
+    {
+      "perturbation": "lorlatinib",
+      "top_up": ["HSPA8", "SERBP1", "RPL9", "HSP90AB1", "SSRP1", "HNRNPA1", "RPS17", "RPL3", "NPM1", "ENO1", "MYC", "HMGB2", "MTHFD2"],
+      "top_down": ["DNAJC1", "MOB1A", "GAB1", "BAX", "SOS2", "BCL6", "BRAF", "NOTCH1", "PPARA", "ETV6", "CDCP1"],
+      "audit_notes": "Matches +RPL9/+RPL3/+NPM1 (NB-1643) and +RPL9/+RPS17/+RPL3 (COG-N-453) in vivo, but omits canonical MAPK/ETS shutdown (DUSP6/ETV5/SPRY4/MYCN/CCND1), inverts +MYC vs NSCLC/ALCL (MYC is NS in both in vivo NB lorlatinib arms), and inverts +HMGB2/+ENO1/+SSRP1/+MTHFD2."
+    },
+    {
+      "perturbation": "alectinib",
+      "top_up": ["RPL37A", "RPS27", "EIF1", "RPL7", "SQSTM1", "RPL13A", "ATF4", "ASNS", "NPM1", "PPP1R15A", "GPX4", "VIM", "DDIT4", "JAK1", "AREG"],
+      "top_down": ["EML4", "FADS2", "STARD13", "STAT5A", "IER3", "SPRED2", "TGFA", "NRG1", "FASN", "EGR1", "ETV1", "LDLR", "RPTOR", "PKM", "GPI"],
+      "audit_notes": "Accurately captures lipogenesis/glycolysis/IEG suppression (-EML4, -FADS2, -FASN, -LDLR, -EGR1, -ETV1, -IER3, -PKM, -GPI), but inverts +DDIT4 (-2.91), +VIM (-1.15), +AREG (-1.42), +ATF4 (-0.28), +NPM1 (-0.65), and omits DUSP6/ETV5/SPRY4/MYC/CCND1."
+    },
+    {
+      "perturbation": "brigatinib",
+      "top_up": ["EEF1A1", "DIAPH1", "RPL3", "FASN", "H2BC12", "MMP14", "HRAS", "ARAF", "CDKN2D", "CDKN1B", "IFIT3"],
+      "top_down": ["EIF3E", "RPL5", "RPLP1", "RPS24", "RPL32", "RPS6", "EGFR", "AREG", "EREG", "CDK4", "CCNB2", "MLST8", "SOX10"],
+      "audit_notes": "Matches -EGFR/-AREG/-CDK4/-CCNB2 in proxy NSCLC comparisons while inverting +FASN (-2.65 in H3122 alectinib, -0.51 in NB-1643), +DIAPH1 (-1.16), +MMP14 (-0.80), +HRAS (-0.53), and +ARAF (-0.48)."
+    },
+    {
+      "perturbation": "ALK CRISPR KO",
+      "top_up": ["HSP90AB1", "EIF3A", "EZH2", "HK2", "SMAD4", "DYRK1A", "TBK1", "LOXL2", "ITGB1", "GSK3B", "PDGFC"],
+      "top_down": ["RPL35A", "RPS6", "RPLP2", "RPL12", "MT-CYB", "MT-ND3", "MT-CO3", "MT-CO2", "MT-ND1", "MT-ATP6", "ISG15", "IFITM3", "EGR1", "PARP1", "NME1"],
+      "audit_notes": "Matches all 5 MT-* OXPHOS genes in NB-1643 48 h lorlatinib (-MT-CYB/-MT-CO3/-MT-CO2/-MT-ND1/-MT-ATP6; absent at 3 h TRI-611), but inverts +HK2 across all three proxy contrasts (-0.48 to -1.93), +EZH2 (-0.52 in NB-1643), and +HSP90AB1 (-0.60 in JB6), while omitting DUSP6/ETV5/SPRY4/STAT3."
+    },
+    {
+      "perturbation": "ALK PROTAC degrader",
+      "top_up": ["RPL4", "MT1E", "RPL36", "RPL35", "RPS6", "HSP90AB1", "SQSTM1", "ATF4", "GPX4", "NPM1", "ENO1", "GADD45A", "DDIT4", "BNIP3", "VIM"],
+      "top_down": ["LARP4B", "IL27RA", "SPRY4", "DHFR", "PTK2", "SMAD2", "FASN", "PRKAA1", "RPTOR", "NF1", "ETV6"],
+      "audit_notes": "Captures -SPRY4 and -FASN (plus +SQSTM1/+DDIT4/+GPX4/+VIM in select 3 h TRI-611 lines), yet only 2-7/26 predictions reach |log2FC| >= 0.25 (ribosomal genes remain flat/modest, e.g., SNU2535 RPS6 = +0.148) while missing DUSP6, FOSL1, CD274, ERRFI1, MCL1, and BCL2L11."
+    }
+  ]
+}

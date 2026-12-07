@@ -16,6 +16,7 @@ from statsmodels.stats.multitest import multipletests
 BASE_DIR = Path(__file__).resolve().parent
 CACHE_DIR = BASE_DIR / ".cache" / "geo"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
+TRACKED_CELLGEMMA = BASE_DIR / "cellgemma_alk_predictions.json"
 PHASE1_CACHE = BASE_DIR / ".cache" / "phase1_mcp_summary.json"
 
 GEO_URLS = {
@@ -25,7 +26,7 @@ GEO_URLS = {
     "GSE212071_RAW.tar": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE212nnn/GSE212071/suppl/GSE212071_RAW.tar",
 }
 
-# Curated 60-gene panel spanning:
+# Curated 69-gene panel spanning:
 #  - Canonical ALK/MAPK/ETS/Cell-cycle/STAT3/MYCN signaling & bypass RTKs
 #  - Apoptosis/survival & adaptive stress/lipogenesis genes
 #  - Every major CellGemma top-up / top-down prediction across all 5 cached runs (including RPL/RPS & MT-OXPHOS)
@@ -305,9 +306,10 @@ def main():
             vals.append(f"{v:+11.2f}{star}" if v is not None else f"{'NA':>12s}")
         print(f"{g:9s} | " + " | ".join(vals))
 
-    # Empirical CellGemma audit across all 5 cached runs (if cache exists)
-    if PHASE1_CACHE.exists():
-        p1 = json.loads(PHASE1_CACHE.read_text(encoding="utf-8"))
+    # Empirical CellGemma audit across all 5 cached runs (prefers tracked cellgemma_alk_predictions.json for fresh-checkout reproducibility)
+    cg_source = TRACKED_CELLGEMMA if TRACKED_CELLGEMMA.exists() else PHASE1_CACHE
+    if cg_source.exists():
+        p1 = json.loads(cg_source.read_text(encoding="utf-8"))
         # Map each CellGemma perturbation to its best-matched empirical contrasts
         cg_eval_map = {
             "lorlatinib": ["NB1643_R1275Q_Lorla_48h", "COGN453_F1174L_Lorla_48h", "H3122_TRI611_3h"],

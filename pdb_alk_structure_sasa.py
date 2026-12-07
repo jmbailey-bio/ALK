@@ -169,8 +169,8 @@ def outward_clearance(prot_alk, lig, exit_atom: str):
 # Curated 11-entry human ALK (UniProt Q9UM73) structural atlas spanning 1st -> 4th-gen ATP inhibitors & 2026 CRBN molecular glue
 # Tuple: (pdb_id, res_A, method, rel_date, pmid, complex_desc, site_class, ccd, alk_ch, extra_chs, lig_ch, exit_atom, exit_moiety)
 STRUCTURES = [
-    ("9GBE", 1.58, "X-ray",   "2024-09-18", "39269178", "G1202R/L1196M ALK KD + NVL-655 / Neladalkib (4th-gen macrocycle)", "ATP_4thGen",      "A1IJ8", "A", [],    "A", "CL33", "Pyrazole C32-Cl solvent-front vector (CL33 replaced at C32)"),
-    ("9XZG", 2.70, "Cryo-EM", "2026-08-05", "42717093", "WT ALK KD + CRBN/DDB1 + TRI-611 (allosteric C-lobe glue degrader)", "Allosteric_Glue", "A1CRM", "C", ["B"], "B", "C21",  "CRBN-bound C-lobe Arg1382-Pro1390 neosubstrate glue (A1CRM)"),
+    ("9GBE", 1.58, "X-ray",   "2024-09-18", "39269178", "G1202R/L1196M ALK KD + NVL-655 / Neladalkib (FDA 4th-gen macrocycle)", "ATP_4thGen",      "A1IJ8", "A", [],    "A", "CL33", "Pyrazole C32-Cl solvent-front vector (CL33 replaced at C32)"),
+    ("9XZG", 2.70, "Cryo-EM", "2026-08-05", "42717093", "WT ALK KD + CRBN + TRI-611 (allosteric C-lobe glue; DDB1 absent from coordinates)", "Allosteric_Glue", "A1CRM", "C", ["B"], "B", "C21",  "CRBN-bound C-lobe Arg1382-Pro1390 neosubstrate glue (A1CRM)"),
     ("4CLI", 2.05, "X-ray",   "2014-05-28", "24819116", "WT ALK KD + Lorlatinib / PF-06463922 (3rd-gen macrocycle)",        "ATP_3rdGen",      "5P8",   "A", [],    "A", "C25",  "Pyrazole N-methyl solvent-front vector (C25)"),
     ("4CLJ", 1.66, "X-ray",   "2014-05-28", "24819116", "L1196M ALK KD + Lorlatinib / PF-06463922 (3rd-gen macrocycle)",    "ATP_3rdGen",      "5P8",   "A", [],    "A", "C25",  "Pyrazole N-methyl solvent-front vector (C25)"),
     ("5A9U", 1.60, "X-ray",   "2016-06-08", "26698910", "C1156Y ALK KD + Lorlatinib / PF-06463922 (3rd-gen macrocycle)",    "ATP_3rdGen",      "5P8",   "A", [],    "A", "C25",  "Pyrazole N-methyl solvent-front vector (C25)"),
