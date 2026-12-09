@@ -1,5 +1,7 @@
 # Exon-20 CRISPR Blindspots, Multi-Cohort Transcriptomics, NSCLC-Stratified FAERS Pharmacovigilance, and 3D Degrader Blueprints for `ALK` (`ENSG00000171094`)
 
+Not yet passed internal AI review.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Author:** Jacob M. Bailey (`Independent Researcher`; ORCID: [0009-0000-6433-5772](https://orcid.org/0009-0000-6433-5772)) | **Zenodo DOI:** [10.5281/zenodo.24916712](https://doi.org/10.5281/zenodo.24916712)  
